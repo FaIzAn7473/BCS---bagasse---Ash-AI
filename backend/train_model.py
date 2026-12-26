@@ -117,6 +117,7 @@ def train():
 
     before = len(df)
     df.dropna(subset=["LL", "PL", "BA_Percentage", "UCS", "CBR"], inplace=True)
+    df = df[df["UCS"] <= 1.0]  # exclude suspect UCS values, pending verification
     df = df[df["PL"] < df["LL"]]
     df = df[df["BA_Percentage"] >= 0]
     df = df[df["UCS"] > 0]
